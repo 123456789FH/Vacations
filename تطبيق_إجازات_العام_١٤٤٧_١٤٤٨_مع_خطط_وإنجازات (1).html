@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>إجازات العام ١٤٤٧/١٤٤٨ – خطط وإنجازات (v5 ثابت + تعزيز تدريجي)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:"Tajawal", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial; background:linear-gradient(180deg,#fff,#fcfcff 40%,#f7fbff)}
+    .title-grad{background:linear-gradient(90deg,#0ea5e9,#22c55e,#f59e0b,#e879f9); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .cal-card{box-shadow:0 10px 22px rgba(2,6,23,.08),0 2px 6px rgba(2,6,23,.06)}
+    .ring-spine{background:repeating-linear-gradient(90deg,transparent 0 18px,#e2e8f0 18px 20px)}
+    .glass{backdrop-filter:saturate(150%) blur(6px)}
+    .btn{transition:transform .12s ease, box-shadow .2s ease}
+    .btn:active{transform:scale(.98)}
+    @media print{ .no-print{display:none!important} .cal-card{page-break-inside:avoid} body{background:#fff} }
+  </style>
+</head>
+<body class="min-h-screen text-[15px] text-slate-800">
+  <header class="sticky top-0 z-20 bg-white/80 glass border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img src="/mnt/data/logo_itg.png" alt="ملتقى التعليم التفاعلي" class="h-12 w-auto object-contain hidden sm:block"/>
+        <img src="/mnt/data/logo_math.png" alt="ملتقى معلمي ومعلمات الرياضيات" class="h-12 w-auto object-contain hidden sm:block"/>
+      </div>
+      <div class="flex-1 min-w-[220px]">
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight title-grad">إجازات العام ١٤٤٧ / ١٤٤٨ هـ</h1>
+        <p class="text-slate-500 text-sm">إظهار <span class="font-semibold">اليوم والتاريخ</span> لكل إجازة + خطط وإنجازات — محفوظة تلقائيًا عند تفعيل JavaScript.</p>
+      </div>
+      <div class="no-print flex items-center gap-2">
+        <button id="btnPrint" class="btn px-3 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-500 shadow-sm">طباعة</button>
+        <button id="btnExport" class="btn px-3 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-500 shadow-sm">تصدير</button>
+        <label class="btn px-3 py-2 rounded-xl bg-amber-500 text-white hover:bg-amber-400 shadow-sm cursor-pointer">
+          استيراد<input id="importInput" type="file" accept="application/json" class="hidden"/>
+        </label>
+        <button id="btnReset" class="btn px-3 py-2 rounded-xl bg-rose-600 text-white hover:bg-rose-500 shadow-sm" title="حذف كل البيانات المحفوظة">إعادة ضبط</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pb-24">
+    <!-- شبكة جاهزة ثابتة تظهر حتى بدون جافاسكربت -->
+    <div id="grid" class="grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-6">
+      <!-- 1 -->
+      <section class="cal-card rounded-3xl overflow-hidden border border-slate-100 bg-gradient-to-br from-rose-100 to-rose-50" data-id="autumn">
+        <div class="ring-spine h-3"></div>
+        <div class="bg-white/90 rounded-t-3xl p-5 pb-4">
+          <div class="flex items-start gap-2">
+            <div class="shrink-0 w-10 h-10 grid place-items-center rounded-xl text-white bg-rose-500">🍂</div>
+            <div class="flex-1">
+              <h3 class="font-extrabold text-lg leading-snug">إجازة الخريف</h3>
+              <p class="text-slate-600 text-sm mt-0.5"><span class="font-semibold">اليوم/النطاق:</span> <span class="day">من</span></p>
+              <p class="text-slate-600 text-sm -mt-0.5"><span class="font-semibold">التاريخ:</span> <span class="hijri">٣٠ / ٢ / ١٤٤٧هـ</span></p>
+              <p class="text-slate-600 text-sm -mt-0.5"><span class="font-semibold">المدة:</span> <span class="duration">أسبوع</span></p>
+            </div>
+            <div class="no-print flex gap-1"><button class="btn editBtn p-2 rounded-xl border border-slate-200">✎</button><button class="btn addBtn p-2 rounded-xl bg-emerald-600 text-white">＋</button></div>
+          </div>
+          <form class="editArea hidden mt-3 bg-slate-50 border border-slate-200 rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input name="day" class="px-3 py-2 rounded-xl border border-slate-200" placeholder="اليوم/النطاق" value="من" />
+            <input name="hijri" class="px-3 py-2 rounded-xl border border-slate-200" placeholder="التاريخ" value="٣٠ / ٢ / ١٤٤٧هـ" />
+            <input name="duration" class="px-3 py-2 rounded-xl border border-slate-200 sm:col-span-2" placeholder="المدة" value="أسبوع" />
+            <div class="flex gap-2 sm:col-span-2"><button class="saveBtn px-3 py-2 rounded-xl bg-indigo-600 text-white">حفظ</button><button class="cancelBtn px-3 py-2 rounded-xl bg-white border border-slate-200" type="button">إلغاء</button></div>
+          </form>
+        </div>
+      </section>
+      <!-- 2 -->
+      <section class="cal-card rounded-3xl overflow-hidden border border-slate-100 bg-gradient-to-br from-fuchsia-100 to-pink-50" data-id="extra1">
+        <div class="ring-spine h-3"></div>
+        <div class="bg-white/90 rounded-t-3xl p-5 pb-4">
+          <div class="flex items-start gap-2">
+            <div class="shrink-0 w-10 h-10 grid place-items-center rounded-xl text-white bg-fuchsia-500">✨</div>
+            <div class="flex-1">
+              <h3 class="font-extrabold text-lg leading-snug">إجازة إضافية</h3>
+              <p class="text-slate-600 text-sm mt-0.5"><span class="font-semibold">اليوم/النطاق:</span> <span class="day">الأحد</span></p>
+              <p class="text-slate-600 text-sm -mt-0.5"><span class="font-semibold">التاريخ:</span> <span class="hijri">٢٠ / ٤ / ١٤٤٧هـ</span></p>
+              <p class="text-slate-600 text-sm -mt-0.5"><span class="font-semibold">المدة:</span> <span class="duration">يوم واحد</span></p>
+            </div>
+            <div class="no-print flex gap-1"><button class="btn editBtn p-2 rounded-xl border border-slate-200">✎</button><button class="btn addBtn p-2 rounded-xl bg-emerald-600 text-white">＋</button></div>
+          </div>
+          <form class="editArea hidden mt-3 bg-slate-50 border border-slate-200 rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input name="day" class="px-3 py-2 rounded-xl border border-slate-200" value="الأحد" />
+            <input name="hijri" class="px-3 py-2 rounded-xl border border-slate-200" value="٢٠ / ٤ / ١٤٤٧هـ" />
+            <input name="duration" class="px-3 py-2 rounded-xl border border-slate-200 sm:col-span-2" value="يوم واحد" />
+            <div class="flex gap-2 sm:col-span-2"><button class="saveBtn px-3 py-2 rounded-xl bg-indigo-600 text-white">حفظ</button><button class="cancelBtn px-3 py-2 rounded-xl bg-white border border-slate-200" type="button">إلغاء</button></div>
+          </form>
+        </div>
+      </section>
+      <!-- 3 -->
+      <section class="cal-card rounded-3xl overflow-hidden border border-slate-100 bg-gradient-to-br from-emerald-100 to-emerald-50" data-id="national">
+        <div class="ring-spine h-3"></div>
+        <div class="bg-white/90 rounded-t-3xl p-5 pb-4">
+          <div class="flex items-start gap-2">
+            <div class="shrink-0 w-10 h-10 grid place-items-center rounded-xl text-white bg-emerald-500">🇸🇦</div>
+            <div class="flex-1">
+              <h3 class="font-extrabold text-lg leading-snug">إجازة اليوم الوطني</h3>
+              <p class="text-slate-600 text-sm mt-0.5"><span class="font-semibold">اليوم/النطاق:</span> <span class="day">الثلاثاء</span></p>
+              <p class="text-slate-600 text-sm -mt-0.5"><span class="font-semibold">التاريخ:</span> <span class="hijri">١ / ٤ / ١٤٤٧هـ</span></p>
+              <p class="text-slate-600 text-sm -mt-0.5"><span class="font-semibold">المدة:</span> <span class="duration">يوم واحد</span></p>
+            </div>
+            <div class="no-print flex gap-1"><button class="btn editBtn p-2 rounded-xl border border-slate-200">✎</button><button class="btn addBtn p-2 rounded-xl bg-emerald-600 text-white">＋</button></div>
+          </div>
+          <form class="editArea hidden mt-3 bg-slate-50 border border-slate-200 rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input name="day" class="px-3 py-2 rounded-xl border border-slate-200" value="الثلاثاء" />
+            <input name="hijri" class="px-3 py-2 rounded-xl border border-slate-200" value="١ / ٤ / ١٤٤٧هـ" />
+            <input name="duration" class="px-3 py-2 rounded-xl border border-slate-200 sm:col-span-2" value="يوم واحد" />
+            <div class="flex gap-2 sm:col-span-2"><button class="saveBtn px-3 py-2 rounded-xl bg-indigo-600 text-white">حفظ</button><button class="cancelBtn px-3 py-2 rounded-xl bg-white border border-slate-200" type="button">إلغاء</button></div>
+          </form>
+        </div>
+      </section>
+      <!-- 4 -->
+      <section class="cal-card rounded-3xl overflow-hidden border border-slate-100 bg-gradient-to-br from-sky-100 to-cyan-50" data-id="foundation">
+        <div class="ring-spine h-3"></div>
+        <div class="bg-white/90 rounded-t-3xl p-5 pb-4">
+          <div class="flex items-start gap-2">
+            <div class="shrink-0 w-10 h-10 grid place-items-center rounded-xl text-white bg-sky-500">🏛️</div>
+            <div class="flex-1">
+              <h3 class="font-extrabold text-lg leading-snug">إجازة يوم التأسيس</h3>
+              <p class="text-slate-600 text-sm mt-0.5"><span class="font-semibold">اليوم/النطاق:</span> <span class="day">الأحد</span></p>
+              <p class="text-slate-600 text-sm -mt-0.5"><span class="font-semibold">التاريخ:</span> <span class="hijri">٥ / ٩ / ١٤٤٧هـ</span></p>
+              <p class="text-slate-600 text-sm -mt-0.5"><span class="font-semibold">المدة:</span> <span class="duration">يوم واحد</span></p>
+            </div>
+            <div class="no-print flex gap-1"><button class="btn editBtn p-2 rounded-xl border border-slate-200">✎</button><button class="btn addBtn p-2 rounded-xl bg-emerald-600 text-white">＋</button></div>
+          </div>
+          <form class="editArea hidden mt-3 bg-slate-50 border border-slate-200 rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input name="day" class="px-3 py-2 rounded-xl border border-slate-200" value="الأحد" />
+            <input name="hijri" class="px-3 py-2 rounded-xl border border-slate-200" value="٥ / ٩ / ١٤٤٧هـ" />
+            <input name="duration" class="px-3 py-2 rounded-xl border border-slate-200 sm:col-span-2" value="يوم واحد" />
+            <div class="flex gap-2 sm:col-span-2"><button class="saveBtn px-3 py-2 rounded-xl bg-indigo-600 text-white">حفظ</button><button class="cancelBtn px-3 py-2 rounded-xl bg-white border border-slate-200" type="button">إلغاء</button></div>
+          </form>
+        </div>
+      </section>
+      <!-- 5 -->
+      <section class="cal-card rounded-3xl overflow-hidden border border-slate-100 bg-gradient-to-br from-amber-100 to-amber-50" data-id="midyear">
+        <div class="ring-spine h-3"></div>
+        <div class="bg-white/90 rounded-t-3xl p-5 pb-4">
+          <div class="flex items-start gap-2">
+            <div class="shrink-0 w-10 h-10 grid place-items-center rounded-xl text-white bg-amber-500">🌤️</div>
+            <div class="flex-1">
+              <h3 class="font-extrabold text-lg leading-snug">إجازة منتصف العام</h3>
+              <p class="text-slate-600 text-sm mt-0.5"><span class="font-semibold">اليوم/النطاق:</span> <span class="day">—</span></p>
+              <p class="text-slate-600 text-sm -mt-0.5"><span class="font-semibold">التاريخ:</span> <span class="hijri">٢٠ / ٧ / ١٤٤٧هـ</span></p>
+              <p class="text-slate-600 text-sm -mt-0.5"><span class="font-semibold">المدة:</span> <span class="duration">أسبوع</span></p>
+            </div>
+            <div class="no-print flex gap-1"><button class="btn editBtn p-2 rounded-xl border border-slate-200">✎</button><button class="btn addBtn p-2 rounded-xl bg-emerald-600 text-white">＋</button></div>
+          </div>
+          <form class="editArea hidden mt-3 bg-slate-50 border border-slate-200 rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input name="day" class="px-3 py-2 rounded-xl border border-slate-200" value="" />
+            <input name="hijri" class="px-3 py-2 rounded-xl border border-slate-200" value="٢٠ / ٧ / ١٤٤٧هـ" />
+            <input name="duration" class="px-3 py-2 rounded-xl border border-slate-200 sm:col-span-2" value="أسبوع" />
+            <div class="flex gap-2 sm:col-span-2"><button class="saveBtn px-3 py-2 rounded-xl bg-indigo-600 text-white">حفظ</button><button class="cancelBtn px-3 py-2 rounded-xl bg-white border border-slate-200" type="button">إلغاء</button></div>
+          </form>
+        </div>
+      </section>
+      <!-- 6 -->
+      <section class="cal-card rounded-3xl overflow-hidden border border-slate-100 bg-gradient-to-br from-violet-100 to-indigo-50" data-id="extra2">
+        <div class="ring-spine h-3"></div>
+        <div class="bg-white/90 rounded-t-3xl p-5 pb-4">
+          <div class="flex items-start gap-2">
+            <div class="shrink-0 w-10 h-10 grid place-items-center rounded-xl text-white bg-violet-500">🎉</div>
+            <div class="flex-1">
+              <h3 class="font-extrabold text-lg leading-snug">إجازة إضافية</h3>
+              <p class="text-slate-600 text-sm mt-0.5"><span class="font-semibold">اليوم/النطاق:</span> <span class="day">من الخميس إلى الأحد</span></p>
+              <p class="text-slate-600 text-sm -mt-0.5"><span class="font-semibold">التاريخ:</span> <span class="hijri">٢٣–٣٠ / ٦ / ١٤٤٧هـ</span></p>
+              <p class="text-slate-600 text-sm -mt-0.5"><span class="font-semibold">المدة:</span> <span class="duration">—</span></p>
+            </div>
+            <div class="no-print flex gap-1"><button class="btn editBtn p-2 rounded-xl border border-slate-200">✎</button><button class="btn addBtn p-2 rounded-xl bg-emerald-600 text-white">＋</button></div>
+          </div>
+          <form class="editArea hidden mt-3 bg-slate-50 border border-slate-200 rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input name="day" class="px-3 py-2 rounded-xl border border-slate-200" value="من الخميس إلى الأحد" />
+            <input name="hijri" class="px-3 py-2 rounded-xl border border-slate-200" value="٢٣–٣٠ / ٦ / ١٤٤٧هـ" />
+            <input name="duration" class="px-3 py-2 rounded-xl border border-slate-200 sm:col-span-2" value="—" />
+            <div class="flex gap-2 sm:col-span-2"><button class="saveBtn px-3 py-2 rounded-xl bg-indigo-600 text-white">حفظ</button><button class="cancelBtn px-3 py-2 rounded-xl bg-white border border-slate-200" type="button">إلغاء</button></div>
+          </form>
+        </div>
+      </section>
+      <!-- 7 -->
+      <section class="cal-card rounded-3xl overflow-hidden border border-slate-100 bg-gradient-to-br from-slate-100 to-slate-50" data-id="final">
+        <div class="ring-spine h-3"></div>
+        <div class="bg-white/90 rounded-t-3xl p-5 pb-4">
+          <div class="flex items-start gap-2">
+            <div class="shrink-0 w-10 h-10 grid place-items-center rounded-xl text-white bg-slate-600">🎓</div>
+            <div class="flex-1">
+              <h3 class="font-extrabold text-lg leading-snug">نهاية العام الدراسي</h3>
+              <p class="text-slate-600 text-sm mt-0.5"><span class="font-semibold">اليوم/النطاق:</span> <span class="day">—</span></p>
+              <p class="text-slate-600 text-sm -mt-0.5"><span class="font-semibold">التاريخ:</span> <span class="hijri">١٠ / ١ / ١٤٤٨هـ</span></p>
+              <p class="text-slate-600 text-sm -mt-0.5"><span class="font-semibold">المدة:</span> <span class="duration">—</span></p>
+            </div>
+            <div class="no-print flex gap-1"><button class="btn editBtn p-2 rounded-xl border border-slate-200">✎</button><button class="btn addBtn p-2 rounded-xl bg-emerald-600 text-white">＋</button></div>
+          </div>
+          <form class="editArea hidden mt-3 bg-slate-50 border border-slate-200 rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input name="day" class="px-3 py-2 rounded-xl border border-slate-200" value="" />
+            <input name="hijri" class="px-3 py-2 rounded-xl border border-slate-200" value="١٠ / ١ / ١٤٤٨هـ" />
+            <input name="duration" class="px-3 py-2 rounded-xl border border-slate-200 sm:col-span-2" value="—" />
+            <div class="flex gap-2 sm:col-span-2"><button class="saveBtn px-3 py-2 rounded-xl bg-indigo-600 text-white">حفظ</button><button class="cancelBtn px-3 py-2 rounded-xl bg-white border border-slate-200" type="button">إلغاء</button></div>
+          </form>
+        </div>
+      </section>
+      <!-- 8 -->
+      <section class="cal-card rounded-3xl overflow-hidden border border-slate-100 bg-gradient-to-br from-lime-100 to-lime-50" data-id="adha">
+        <div class="ring-spine h-3"></div>
+        <div class="bg-white/90 rounded-t-3xl p-5 pb-4">
+          <div class="flex items-start gap-2">
+            <div class="shrink-0 w-10 h-10 grid place-items-center rounded-xl text-white bg-lime-600">🕋</div>
+            <div class="flex-1">
+              <h3 class="font-extrabold text-lg leading-snug">إجازة عيد الأضحى</h3>
+              <p class="text-slate-600 text-sm mt-0.5"><span class="font-semibold">اليوم/النطاق:</span> <span class="day">—</span></p>
+              <p class="text-slate-600 text-sm -mt-0.5"><span class="font-semibold">التاريخ:</span> <span class="hijri">٥ / ١٢ / ١٤٤٧هـ</span></p>
+              <p class="text-slate-600 text-sm -mt-0.5"><span class="font-semibold">المدة:</span> <span class="duration">١١ يومًا</span></p>
+            </div>
+            <div class="no-print flex gap-1"><button class="btn editBtn p-2 rounded-xl border border-slate-200">✎</button><button class="btn addBtn p-2 rounded-xl bg-emerald-600 text-white">＋</button></div>
+          </div>
+          <form class="editArea hidden mt-3 bg-slate-50 border border-slate-200 rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input name="day" class="px-3 py-2 rounded-xl border border-slate-200" value="" />
+            <input name="hijri" class="px-3 py-2 rounded-xl border border-slate-200" value="٥ / ١٢ / ١٤٤٧هـ" />
+            <input name="duration" class="px-3 py-2 rounded-xl border border-slate-200 sm:col-span-2" value="١١ يومًا" />
+            <div class="flex gap-2 sm:col-span-2"><button class="saveBtn px-3 py-2 rounded-xl bg-indigo-600 text-white">حفظ</button><button class="cancelBtn px-3 py-2 rounded-xl bg-white border border-slate-200" type="button">إلغاء</button></div>
+          </form>
+        </div>
+      </section>
+      <!-- 9 -->
+      <section class="cal-card rounded-3xl overflow-hidden border border-slate-100 bg-gradient-to-br from-teal-100 to-teal-50" data-id="fetr">
+        <div class="ring-spine h-3"></div>
+        <div class="bg-white/90 rounded-t-3xl p-5 pb-4">
+          <div class="flex items-start gap-2">
+            <div class="shrink-0 w-10 h-10 grid place-items-center rounded-xl text-white bg-teal-600">🌙</div>
+            <div class="flex-1">
+              <h3 class="font-extrabold text-lg leading-snug">إجازة عيد الفطر</h3>
+              <p class="text-slate-600 text-sm mt-0.5"><span class="font-semibold">اليوم/النطاق:</span> <span class="day">—</span></p>
+              <p class="text-slate-600 text-sm -mt-0.5"><span class="font-semibold">التاريخ:</span> <span class="hijri">١٧ / ٩ / ١٤٤٧هـ</span></p>
+              <p class="text-slate-600 text-sm -mt-0.5"><span class="font-semibold">المدة:</span> <span class="duration">٢٢ يومًا</span></p>
+            </div>
+            <div class="no-print flex gap-1"><button class="btn editBtn p-2 rounded-xl border border-slate-200">✎</button><button class="btn addBtn p-2 rounded-xl bg-emerald-600 text-white">＋</button></div>
+          </div>
+          <form class="editArea hidden mt-3 bg-slate-50 border border-slate-200 rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input name="day" class="px-3 py-2 rounded-xl border border-slate-200" value="" />
+            <input name="hijri" class="px-3 py-2 rounded-xl border border-slate-200" value="١٧ / ٩ / ١٤٤٧هـ" />
+            <input name="duration" class="px-3 py-2 rounded-xl border border-slate-200 sm:col-span-2" value="٢٢ يومًا" />
+            <div class="flex gap-2 sm:col-span-2"><button class="saveBtn px-3 py-2 rounded-xl bg-indigo-600 text-white">حفظ</button><button class="cancelBtn px-3 py-2 rounded-xl bg-white border border-slate-200" type="button">إلغاء</button></div>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <noscript>
+      <div class="mt-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900">للاستفادة من حفظ الخطط والإنجازات؛ فعّلي JavaScript.</div>
+    </noscript>
+  </main>
+  <footer class="mt-8 text-center text-slate-500 text-sm border-t border-slate-100 pt-4">
+    برمجة: <span class="font-semibold">أ/ فاطمة هزازي</span> — ملتقى معلمي ومعلمات الرياضيات • ملتقى التعليم التفاعلي
+  </footer>
+
+  <!-- نافذة الخطط / الإنجازات -->
+  <div id="planModal" class="fixed inset-0 hidden place-items-center bg-slate-900/40 p-4 no-print">
+    <div class="w-full max-w-xl bg-white rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 id="modalTitle" class="text-lg font-bold"></h3>
+          <p class="text-slate-500 text-xs">أضيفي خطة أو إنجاز، وعلّمي المكتمل ✓.</p>
+        </div>
+        <button id="closeModal" class="p-2 rounded-lg hover:bg-slate-50" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="itemText" class="flex-1 px-3 py-2 rounded-xl border border-slate-200" placeholder="وصف الخطة أو الإنجاز" />
+          <select id="itemType" class="px-3 py-2 rounded-xl border border-slate-200">
+            <option value="plan">خطة</option>
+            <option value="achievement">إنجاز</option>
+          </select>
+          <button id="addItem" class="px-4 py-2 rounded-xl bg-indigo-600 text-white">إضافة</button>
+        </div>
+        <ul id="itemsList" class="divide-y divide-slate-100"></ul>
+      </div>
+      <div class="px-5 pb-5 flex items-center justify-between">
+        <small class="text-slate-500">الحفظ تلقائي على جهازك.</small>
+        <button id="clearList" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-100">حذف القائمة</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    // تخزين آمن
+    var SafeStore={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},remove:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+    var STORAGE_KEY='holidays_1447_app_v5';
+
+    // بناء الحالة من DOM الثابت
+    function buildStateFromDOM(){
+      var obj={holidays:{}};
+      var cards=document.querySelectorAll('#grid [data-id]');
+      for(var i=0;i<cards.length;i++){
+        var c=cards[i];
+        var id=c.getAttribute('data-id');
+        obj.holidays[id]={
+          id:id,
+          title:c.querySelector('h3').textContent.trim(),
+          day:c.querySelector('.day').textContent.trim(),
+          hijri:c.querySelector('.hijri').textContent.trim(),
+          duration:c.querySelector('.duration').textContent.trim(),
+          items:[]
+        };
+        attachCardHandlers(c,id);
+      }
+      return obj;
+    }
+
+    function loadState(){
+      var saved=SafeStore.get(STORAGE_KEY); if(saved){ try{ return JSON.parse(saved) }catch(e){} }
+      return buildStateFromDOM();
+    }
+
+    var state=loadState();
+    function persist(){ SafeStore.set(STORAGE_KEY, JSON.stringify(state)); }
+
+    // ربط الأزرار لكل بطاقة
+    function attachCardHandlers(card,id){
+      var editBtn=card.querySelector('.editBtn');
+      var editArea=card.querySelector('.editArea');
+      var cancelBtn=card.querySelector('.cancelBtn');
+      var saveBtn=card.querySelector('.saveBtn');
+      if(editBtn){ editBtn.addEventListener('click', function(){ editArea.classList.toggle('hidden'); }); }
+      if(cancelBtn){ cancelBtn.addEventListener('click', function(){ editArea.classList.add('hidden'); }); }
+      if(saveBtn){ saveBtn.addEventListener('click', function(e){ e.preventDefault();
+        var d=editArea.querySelector('input[name="day"]').value.trim()||'—';
+        var h=editArea.querySelector('input[name="hijri"]').value.trim()||'—';
+        var du=editArea.querySelector('input[name="duration"]').value.trim()||'—';
+        state.holidays[id].day=d; state.holidays[id].hijri=h; state.holidays[id].duration=du;
+        card.querySelector('.day').textContent=d; card.querySelector('.hijri').textContent=h; card.querySelector('.duration').textContent=du;
+        persist(); editArea.classList.add('hidden');
+      }); }
+      var addBtn=card.querySelector('.addBtn');
+      if(addBtn){ addBtn.addEventListener('click', function(){ openModal(id); }); }
+    }
+
+    // بعد استرجاع الحالة، أعكس القيم على البطاقات
+    function hydrate(){
+      for(var id in state.holidays){ if(!state.holidays.hasOwnProperty(id)) continue; var data=state.holidays[id]; var card=document.querySelector('[data-id="'+id+'"]'); if(!card) continue; card.querySelector('.day').textContent=data.day||'—'; card.querySelector('.hijri').textContent=data.hijri||'—'; card.querySelector('.duration').textContent=data.duration||'—'; }
+    }
+    hydrate();
+
+    // نافذة الخطط/الإنجازات
+    var modal=document.getElementById('planModal');
+    var modalTitle=document.getElementById('modalTitle');
+    var itemsList=document.getElementById('itemsList');
+    var itemText=document.getElementById('itemText');
+    var itemType=document.getElementById('itemType');
+    var addItem=document.getElementById('addItem');
+    var clearList=document.getElementById('clearList');
+    var closeBtn=document.getElementById('closeModal');
+    var currentId=null;
+
+    function openModal(id){ currentId=id; var data=state.holidays[id]; modalTitle.textContent=data.title||''; itemsList.innerHTML=''; itemText.value='';
+      var arr=data.items||[]; for(var i=0;i<arr.length;i++){ addItemLI(arr[i]); }
+      modal.classList.remove('hidden'); itemText.focus(); }
+    function closeModal(){ modal.classList.add('hidden'); currentId=null; }
+    if(closeBtn){ closeBtn.addEventListener('click', closeModal); }
+    modal.addEventListener('click', function(e){ if(e.target===modal) closeModal(); });
+
+    function addItemLI(it){
+      var li=document.createElement('li'); li.className='py-2 flex items-center gap-2';
+      li.innerHTML='<button class="toggle btn w-8 h-8 grid place-items-center rounded-xl border '+(it.done?'bg-emerald-600 text-white border-emerald-600':'border-slate-300 text-slate-500 hover:bg-slate-50')+'">'+(it.done?'✓':'○')+'</button>'+
+        '<span class="flex-1 '+(it.done?'line-through text-slate-400':'')+'">'+
+        '<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[11px] '+(it.type==='plan'?'bg-amber-50 text-amber-800 border border-amber-100':'bg-emerald-50 text-emerald-800 border border-emerald-100')+'">'+(it.type==='plan'?'خطة':'إنجاز')+'</span>'+
+        '<span class="ms-1">'+escapeHtml(it.text)+'</span></span>'+
+        '<button class="del btn w-8 h-8 grid place-items-center rounded-xl border border-slate-200 hover:bg-rose-50 hover:text-rose-700">🗑️</button>';
+      li.querySelector('.toggle').addEventListener('click', function(){ it.done=!it.done; persist(); openModal(currentId); });
+      li.querySelector('.del').addEventListener('click', function(){ var arr=state.holidays[currentId].items; var idx=arr.indexOf(it); if(idx>-1){ arr.splice(idx,1); persist(); openModal(currentId); } });
+      itemsList.appendChild(li);
+    }
+
+    addItem.addEventListener('click', function(){ if(!currentId) return; var txt=itemText.value.trim(); if(!txt){ itemText.focus(); return; } var it={ text:txt, type:itemType.value, done:false, ts:Date.now() }; state.holidays[currentId].items=state.holidays[currentId].items||[]; state.holidays[currentId].items.push(it); persist(); itemText.value=''; addItemLI(it); });
+    clearList.addEventListener('click', function(){ if(!currentId) return; if(!confirm('حذف كل العناصر لهذه الإجازة؟')) return; state.holidays[currentId].items=[]; persist(); openModal(currentId); });
+
+    // أزرار الشريط العلوي
+    document.getElementById('btnPrint').addEventListener('click', function(){ window.print(); });
+    document.getElementById('btnExport').addEventListener('click', function(){ var blob=new Blob([JSON.stringify(state)],{type:'application/json'}); var url=URL.createObjectURL(blob); var a=document.createElement('a'); a.href=url; a.download='holidays-1447-data.json'; a.click(); URL.revokeObjectURL(url); });
+    document.getElementById('btnReset').addEventListener('click', function(){ if(!confirm('سيتم حذف كل البيانات المحفوظة. هل أنتِ متأكدة؟')) return; SafeStore.remove(STORAGE_KEY); location.reload(); });
+    document.getElementById('importInput').addEventListener('change', function(e){ var f=e.target.files[0]; if(!f) return; var reader=new FileReader(); reader.onload=function(){ try{ state=JSON.parse(reader.result); persist(); hydrate(); alert('تم الاستيراد بنجاح'); } catch(err){ alert('ملف غير صالح'); } }; reader.readAsText(f); e.target.value=''; });
+
+    function escapeHtml(s){ return s.replace(/[&<>"']/g, function(m){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]||m; }); }
+  })();
+  </script>
+</body>
+</html>
